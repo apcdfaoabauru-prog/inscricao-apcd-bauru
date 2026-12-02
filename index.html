@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b5121b">
+<title>Inscrição - Palestra APCD Bauru</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f4f5;
+  color: #26323c;
+  line-height: 1.5;
+}
+
+header {
+  background: linear-gradient(135deg, #191919, #8d1018);
+  color: white;
+  text-align: center;
+  padding: 38px 18px;
+}
+
+header h1 {
+  font-size: clamp(28px, 5vw, 43px);
+  line-height: 1.15;
+  margin: 15px auto;
+}
+
+header p {
+  font-size: 18px;
+  margin: 8px auto;
+}
+
+.container {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 20px #00000010;
+}
+
+h2 {
+  color: #9e1119;
+  margin-top: 0;
+}
+
+.cartaz {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  border-radius: 10px;
+}
+
+.info {
+  background: #fff1f1;
+  border-left: 5px solid #b5121b;
+  padding: 15px;
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+.valores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.valor {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+  padding: 18px 10px;
+}
+
+.valor strong {
+  display: block;
+  font-size: 17px;
+}
+
+.preco {
+  font-size: 26px;
+  font-weight: bold;
+  color: #b5121b;
+  margin-top: 8px;
+}
+
+.gratis { color: #16834b; }
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 15px 0 6px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #b5121b;
+}
+
+.total {
+  margin-top: 20px;
+  padding: 16px;
+  background: #fff1f1;
+  border-radius: 9px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  gap: 10px;
+}
+
+.total strong {
+  font-size: 23px;
+  color: #b5121b;
+}
+
+.pix {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px dashed #b5121b;
+  background: #fffafa;
+  border-radius: 10px;
+}
+
+.chave {
+  font-size: 20px;
+  font-weight: bold;
+  color: #9e1119;
+  overflow-wrap: anywhere;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.copiar {
+  background: #333;
+  color: white;
+  margin-top: 10px;
+}
+
+.enviar {
+  width: 100%;
+  background: #16834b;
+  color: white;
+  margin-top: 22px;
+}
+
+button:hover { opacity: .88; }
+
+.contato {
+  text-align: center;
+}
+
+.contato a {
+  color: #b5121b;
+  font-weight: bold;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-size: 13px;
+}
+
+@media(max-width:550px) {
+  .card { padding: 18px; }
+  .total { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div><strong>APCD FAOA - REGIONAL BAURU</strong></div>
+
+  <h1>Boas Práticas na Odontologia</h1>
+
+  <p>Alinhamento técnico e segurança sanitária no consultório</p>
+
+  <p><strong>15 de dezembro de 2026</strong></p>
+  <p><strong>Das 19h às 22h30</strong></p>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <img
+      src="cartaz-palestra.jpeg"
+      alt="Cartaz oficial da palestra"
+      class="cartaz">
+  </section>
+
+  <section class="card">
+    <h2>Local da palestra</h2>
+
+    <div class="info">
+      <strong>Auditório da FAOA</strong><br>
+      Rua Gerson França, nº 8-70<br>
+      Centro - Bauru/SP
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Valores de inscrição</h2>
+
+    <div class="valores">
+
+      <div class="valor">
+        <strong>Sócios APCD</strong>
+        <div class="preco gratis">GRATUITO</div>
+      </div>
+
+      <div class="valor">
+        <strong>ASB</strong>
+        <div class="preco">R$ 25,00</div>
+      </div>
+
+      <div class="valor">
+        <strong>Não sócios</strong>
+        <div class="preco">R$ 30,00</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Faça sua inscrição</h2>
+
+    <form id="formulario">
+
+      <label for="nome">Nome completo</label>
+      <input id="nome" required>
+
+      <label for="cpf">CPF</label>
+      <input id="cpf" required placeholder="000.000.000-00">
+
+      <label for="telefone">Telefone / WhatsApp</label>
+      <input id="telefone" required placeholder="(14) 99999-9999">
+
+      <label for="email">E-mail</label>
+      <input id="email" type="email" required>
+
+      <label for="categoria">Categoria</label>
+
+      <select id="categoria" required>
+        <option value="">Selecione sua categoria</option>
+        <option value="Sócio APCD">Sócio APCD - Gratuito</option>
+        <option value="ASB">ASB - R$ 25,00</option>
+        <option value="Não sócio">Não sócio - R$ 30,00</option>
+      </select>
+
+      <div class="total">
+        <span>Valor da inscrição:</span>
+        <strong id="total">R$ 0,00</strong>
+      </div>
+
+      <div class="pix">
+
+        <h3>Pagamento via Pix</h3>
+
+        <p>Para ASB e não sócios:</p>
+
+        <p>Chave Pix - CNPJ</p>
+
+        <div class="chave" id="chavePix">
+          46.137.667/0001-31
+        </div>
+
+        <p><strong>Favorecido: APCD BAURU</strong></p>
+
+        <button type="button" class="copiar" id="copiar">
+          COPIAR CHAVE PIX
+        </button>
+
+        <p>
+          Após o pagamento, envie o comprovante
+          pelo WhatsApp da APCD, informando seu nome.
+        </p>
+
+        <p>
+          Sócios APCD são isentos de pagamento.
+        </p>
+
+      </div>
+
+      <button type="submit" class="enviar">
+        ENVIAR MINHA INSCRIÇÃO
+      </button>
+
+    </form>
+  </section>
+
+  <section class="card contato">
+    <h2>Dúvidas e comprovantes</h2>
+
+    <p>Entre em contato com a APCD Bauru:</p>
+
+    <a href="https://wa.me/5514981252554" target="_blank">
+      (14) 98125-2554
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  APCD FAOA - Regional Bauru<br>
+  Todos os direitos reservados.
+</footer>
+
+<script>
+
+const categoria = document.getElementById("categoria");
+const total = document.getElementById("total");
+
+function calcularValor() {
+
+  let valor = 0;
+
+  if (categoria.value === "ASB") {
+    valor = 25;
+  }
+
+  if (categoria.value === "Não sócio") {
+    valor = 30;
+  }
+
+  total.textContent = valor.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+
+  return valor;
+}
+
+categoria.addEventListener("change", calcularValor);
+
+document.getElementById("copiar").addEventListener("click", async function() {
+
+  try {
+    await navigator.clipboard.writeText("46137667000131");
+    alert("Chave Pix copiada com sucesso!");
+  } catch (erro) {
+    alert("Chave Pix: 46.137.667/0001-31");
+  }
+
+});
+
+document.getElementById("formulario").addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const nome = document.getElementById("nome").value.trim();
+  const cpf = document.getElementById("cpf").value.trim();
+  const telefone = document.getElementById("telefone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const tipo = categoria.value;
+  const valor = calcularValor();
+
+  const mensagem =
+`INSCRIÇÃO - PALESTRA BOAS PRÁTICAS NA ODONTOLOGIA
+
+Nome: ${nome}
+CPF: ${cpf}
+Telefone: ${telefone}
+E-mail: ${email}
+Categoria: ${tipo}
+Valor: R$ ${valor.toFixed(2).replace(".", ",")}
+
+Data: 15/12/2026
+Horário: 19h às 22h30
+Local: Auditório da FAOA - Bauru/SP
+
+Pagamento via Pix para APCD BAURU.`;
+
+  const url = "https://wa.me/5514981252554?text=" +
+    encodeURIComponent(mensagem);
+
+  window.open(url, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>
