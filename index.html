@@ -284,13 +284,13 @@ footer {
     <form id="formulario">
 
       <label for="nome">Nome completo</label>
-      <input id="nome" required>
+      <input id="nome" type="text" required>
 
       <label for="cpf">CPF</label>
-      <input id="cpf" required placeholder="000.000.000-00">
+      <input id="cpf" type="text" required placeholder="000.000.000-00">
 
       <label for="telefone">Telefone / WhatsApp</label>
-      <input id="telefone" required placeholder="(14) 99999-9999">
+      <input id="telefone" type="tel" required placeholder="(14) 99999-9999">
 
       <label for="email">E-mail</label>
       <input id="email" type="email" required>
@@ -376,7 +376,7 @@ footer {
 
     <p>Entre em contato com a APCD Bauru:</p>
 
-    <a href="https://wa.me/5514981252554" target="_blank">
+    <a href="https://wa.me/5514981252554" target="_blank" rel="noopener">
       (14) 98125-2554
     </a>
 
@@ -390,126 +390,146 @@ footer {
 </footer>
 
 <script>
+"use strict";
 
-const categoria = document.getElementById("categoria");
-const total = document.getElementById("total");
-const formulario = document.getElementById("formulario");
+document.addEventListener("DOMContentLoaded", function () {
 
-function calcularValor() {
+  const categoria = document.getElementById("categoria");
+  const total = document.getElementById("total");
+  const formulario = document.getElementById("formulario");
+  const botaoCopiar = document.getElementById("copiar");
+  const confirmacao = document.getElementById("confirmacao");
+  const documentosElemento = document.getElementById("documentos");
 
-  let valor = 0;
+  function calcularValor() {
 
-  if (categoria.value === "ASB") {
-    valor = 25;
+    let valor = 0;
+
+    if (categoria.value === "ASB") {
+      valor = 25;
+    } else if (categoria.value === "Não sócio") {
+      valor = 30;
+    }
+
+    total.textContent = valor.toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+
+    return valor;
   }
 
-  if (categoria.value === "Não sócio") {
-    valor = 30;
-  }
-
-  total.textContent = valor.toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL"
-  });
-
-  return valor;
-}
-
-categoria.addEventListener("change", calcularValor);
-
-
-// COPIAR PIX
-
-document.getElementById("copiar").addEventListener("click", async function() {
-
-  try {
-    await navigator.clipboard.writeText("46137667000131");
-    alert("Chave Pix copiada com sucesso!");
-  } catch (erro) {
-    alert("Chave Pix: 46.137.667/0001-31");
-  }
-
-});
-
-
-// ENVIAR INSCRIÇÃO
-
-formulario.addEventListener("submit", function(event) {
-
-  event.preventDefault();
-
-  const nome = document.getElementById("nome").value.trim();
-  const cpf = document.getElementById("cpf").value.trim();
-  const telefone = document.getElementById("telefone").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const tipo = categoria.value;
-  const valor = calcularValor();
-
-  let documentos = "";
-
-  if (tipo === "Sócio APCD") {
-    documentos = "Comprovante de registro profissional no CRO.";
-  }
-
-  if (tipo === "ASB") {
-    documentos = "Comprovante de matrícula ou declaração de que está cursando ASB e comprovante de pagamento.";
-  }
-
-  if (tipo === "Não sócio") {
-    documentos = "Comprovante de pagamento da inscrição.";
-  }
-
-  const mensagem =
-`INSCRIÇÃO - PALESTRA BOAS PRÁTICAS NA ODONTOLOGIA
-
-Nome: ${nome}
-CPF: ${cpf}
-Telefone: ${telefone}
-E-mail: ${email}
-Categoria: ${tipo}
-Valor: R$ ${valor.toFixed(2).replace(".", ",")}
-
-Data: 15/12/2026
-Horário: 19h às 22h30
-Local: Auditório da FAOA - Bauru/SP
-
-DOCUMENTAÇÃO PARA EFETIVAR A INSCRIÇÃO:
-${documentos}
-
-Aguardo confirmação da inscrição pela APCD Bauru.`;
-
-  const url =
-    "https://wa.me/5514981252554?text=" +
-    encodeURIComponent(mensagem);
-
-  // Abrir WhatsApp diretamente durante o clique
-  const janelaWhatsApp = window.open("about:blank", "_blank");
-
-  if (janelaWhatsApp) {
-    janelaWhatsApp.location.href = url;
-  } else {
-    // Alternativa caso o navegador bloqueie a nova janela
-    window.location.href = url;
-  }
-
-  // Exibir mensagem de orientação
-  document.getElementById("documentos").textContent = documentos;
-
-  document.getElementById("confirmacao").style.display = "block";
-
-  // Limpar o formulário
-  formulario.reset();
+  categoria.addEventListener("change", calcularValor);
 
   calcularValor();
 
-  // Posicionar a página na confirmação
-  document.getElementById("confirmacao").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
+
+  // COPIAR PIX
+
+  botaoCopiar.addEventListener("click", async function () {
+
+    const chavePix = "46137667000131";
+
+    try {
+
+      await navigator.clipboard.writeText(chavePix);
+
+      alert("Chave Pix copiada com sucesso!");
+
+    } catch (erro) {
+
+      alert("Não foi possível copiar automaticamente.\nChave Pix: 46.137.667/0001-31");
+
+    }
+
+  });
+
+
+  // ENVIAR INSCRIÇÃO
+
+  formulario.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    if (!formulario.reportValidity()) {
+      return;
+    }
+
+    const nome = document.getElementById("nome").value.trim();
+    const cpf = document.getElementById("cpf").value.trim();
+    const telefone = document.getElementById("telefone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const tipo = categoria.value;
+    const valor = calcularValor();
+
+    let documentos = "";
+
+    if (tipo === "Sócio APCD") {
+
+      documentos = "Comprovante de registro profissional no CRO.";
+
+    } else if (tipo === "ASB") {
+
+      documentos = "Comprovante de matrícula ou declaração de que está cursando ASB e comprovante de pagamento.";
+
+    } else if (tipo === "Não sócio") {
+
+      documentos = "Comprovante de pagamento da inscrição.";
+
+    }
+
+    const mensagem = [
+      "INSCRIÇÃO - PALESTRA BOAS PRÁTICAS NA ODONTOLOGIA",
+      "",
+      "Nome: " + nome,
+      "CPF: " + cpf,
+      "Telefone: " + telefone,
+      "E-mail: " + email,
+      "Categoria: " + tipo,
+      "Valor: " + valor.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      }),
+      "",
+      "Data: 15/12/2026",
+      "Horário: 19h às 22h30",
+      "Local: Auditório da FAOA - Bauru/SP",
+      "",
+      "DOCUMENTAÇÃO PARA EFETIVAR A INSCRIÇÃO:",
+      documentos,
+      "",
+      "Aguardo confirmação da inscrição pela APCD Bauru."
+    ].join("\n");
+
+    const url = "https://wa.me/5514981252554?text=" +
+      encodeURIComponent(mensagem);
+
+    // Exibir as orientações antes de abrir o WhatsApp.
+    documentosElemento.textContent = documentos;
+    confirmacao.style.display = "block";
+
+    // Abrir o WhatsApp diretamente durante o clique.
+    const janelaWhatsApp = window.open(url, "_blank");
+
+    if (janelaWhatsApp) {
+
+      formulario.reset();
+      calcularValor();
+
+      confirmacao.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+    } else {
+
+      alert("O navegador bloqueou a abertura do WhatsApp. Permita pop-ups para este site e tente novamente. Seus dados foram mantidos.");
+
+    }
+
   });
 
 });
-
 </script>
 
 </body>
