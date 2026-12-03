@@ -407,7 +407,112 @@ Pagamento via Pix para APCD BAURU.`;
 
 });
 
-</script>
 
-</body>
-</html>
+<script>
+
+const categoria = document.getElementById("categoria");
+const total = document.getElementById("total");
+const formulario = document.getElementById("formulario");
+
+function calcularValor() {
+
+  let valor = 0;
+
+  if (categoria.value === "ASB") valor = 25;
+  if (categoria.value === "Não sócio") valor = 30;
+
+  total.textContent = valor.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+
+  return valor;
+}
+
+categoria.addEventListener("change", calcularValor);
+
+
+// COPIAR CHAVE PIX
+
+document.getElementById("copiar").addEventListener("click", async function() {
+
+  try {
+    await navigator.clipboard.writeText("46137667000131");
+    alert("Chave Pix copiada com sucesso!");
+  } catch (erro) {
+    alert("Chave Pix: 46.137.667/0001-31");
+  }
+
+});
+
+
+// ENVIO DA INSCRIÇÃO
+
+formulario.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const nome = document.getElementById("nome").value.trim();
+  const cpf = document.getElementById("cpf").value.trim();
+  const telefone = document.getElementById("telefone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const tipo = categoria.value;
+  const valor = calcularValor();
+
+  let documentos = "";
+
+  if (tipo === "Sócio APCD") {
+    documentos = "Enviar comprovante de registro profissional no CRO.";
+  }
+
+  if (tipo === "ASB") {
+    documentos = "Enviar comprovante de matrícula ou declaração de que está cursando ASB e comprovante de pagamento.";
+  }
+
+  if (tipo === "Não sócio") {
+    documentos = "Enviar comprovante de pagamento da inscrição.";
+  }
+
+  const mensagem =
+`INSCRIÇÃO - PALESTRA BOAS PRÁTICAS NA ODONTOLOGIA
+
+Nome: ${nome}
+CPF: ${cpf}
+Telefone: ${telefone}
+E-mail: ${email}
+Categoria: ${tipo}
+Valor: R$ ${valor.toFixed(2).replace(".", ",")}
+
+Data: 15/12/2026
+Horário: 19h às 22h30
+Local: Auditório da FAOA - Bauru/SP
+
+DOCUMENTAÇÃO PARA EFETIVAR A INSCRIÇÃO:
+${documentos}
+
+Aguardo confirmação da inscrição pela APCD Bauru.`;
+
+  const url = "https://wa.me/5514981252554?text=" +
+    encodeURIComponent(mensagem);
+
+  // Abre o WhatsApp
+  window.open(url, "_blank");
+
+  // Limpa os campos para a próxima inscrição
+  formulario.reset();
+  calcularValor();
+
+  // Confirmação ao participante
+  alert(
+    "DADOS ENCAMINHADOS PARA O WHATSAPP!\n\n" +
+    "Para EFETIVAR sua inscrição, envie pelo WhatsApp da APCD:\n\n" +
+    "• Profissionais: comprovante de registro no CRO.\n\n" +
+    "• ASB: comprovante de matrícula ou declaração de que está cursando ASB.\n\n" +
+    "• ASB e não sócios: comprovante de pagamento.\n\n" +
+    "Sua inscrição será validada após a conferência dos documentos e do pagamento, quando aplicável.\n\n" +
+    "Obrigado pela inscrição!"
+  );
+
+});
+
+</script>
