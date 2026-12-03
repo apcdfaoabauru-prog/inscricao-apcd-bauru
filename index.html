@@ -5,10 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#b5121b">
+
 <title>Inscrição - Palestra APCD Bauru</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -96,7 +99,9 @@ h2 {
   margin-top: 8px;
 }
 
-.gratis { color: #16834b; }
+.gratis {
+  color: #16834b;
+}
 
 label {
   display: block;
@@ -169,7 +174,9 @@ button {
   margin-top: 22px;
 }
 
-button:hover { opacity: .88; }
+button:hover {
+  opacity: .88;
+}
 
 .contato {
   text-align: center;
@@ -182,6 +189,20 @@ button:hover { opacity: .88; }
   text-decoration: none;
 }
 
+.confirmacao {
+  display: none;
+  background: #e9f7ef;
+  border: 1px solid #8bc9a4;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+  color: #145b35;
+}
+
+.confirmacao h3 {
+  margin-top: 0;
+}
+
 footer {
   text-align: center;
   padding: 20px;
@@ -190,8 +211,13 @@ footer {
 }
 
 @media(max-width:550px) {
-  .card { padding: 18px; }
-  .total { flex-direction: column; }
+  .card {
+    padding: 18px;
+  }
+
+  .total {
+    flex-direction: column;
+  }
 }
 </style>
 </head>
@@ -252,6 +278,7 @@ footer {
   </section>
 
   <section class="card">
+
     <h2>Faça sua inscrição</h2>
 
     <form id="formulario">
@@ -290,7 +317,7 @@ footer {
 
         <p>Chave Pix - CNPJ</p>
 
-        <div class="chave" id="chavePix">
+        <div class="chave">
           46.137.667/0001-31
         </div>
 
@@ -302,7 +329,7 @@ footer {
 
         <p>
           Após o pagamento, envie o comprovante
-          pelo WhatsApp da APCD, informando seu nome.
+          pelo WhatsApp da APCD.
         </p>
 
         <p>
@@ -316,9 +343,35 @@ footer {
       </button>
 
     </form>
+
+    <div id="confirmacao" class="confirmacao">
+
+      <h3>Inscrição encaminhada!</h3>
+
+      <p>
+        Para efetivar sua inscrição, envie pelo WhatsApp
+        da APCD os documentos correspondentes:
+      </p>
+
+      <p id="documentos"></p>
+
+      <p>
+        <strong>
+          Sua inscrição será validada após a conferência
+          dos documentos e, quando aplicável, do pagamento.
+        </strong>
+      </p>
+
+      <p>
+        Obrigado por participar!
+      </p>
+
+    </div>
+
   </section>
 
   <section class="card contato">
+
     <h2>Dúvidas e comprovantes</h2>
 
     <p>Entre em contato com a APCD Bauru:</p>
@@ -326,6 +379,7 @@ footer {
     <a href="https://wa.me/5514981252554" target="_blank">
       (14) 98125-2554
     </a>
+
   </section>
 
 </main>
@@ -339,6 +393,7 @@ footer {
 
 const categoria = document.getElementById("categoria");
 const total = document.getElementById("total");
+const formulario = document.getElementById("formulario");
 
 function calcularValor() {
 
@@ -362,77 +417,8 @@ function calcularValor() {
 
 categoria.addEventListener("change", calcularValor);
 
-document.getElementById("copiar").addEventListener("click", async function() {
 
-  try {
-    await navigator.clipboard.writeText("46137667000131");
-    alert("Chave Pix copiada com sucesso!");
-  } catch (erro) {
-    alert("Chave Pix: 46.137.667/0001-31");
-  }
-
-});
-
-document.getElementById("formulario").addEventListener("submit", function(event) {
-
-  event.preventDefault();
-
-  const nome = document.getElementById("nome").value.trim();
-  const cpf = document.getElementById("cpf").value.trim();
-  const telefone = document.getElementById("telefone").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const tipo = categoria.value;
-  const valor = calcularValor();
-
-  const mensagem =
-`INSCRIÇÃO - PALESTRA BOAS PRÁTICAS NA ODONTOLOGIA
-
-Nome: ${nome}
-CPF: ${cpf}
-Telefone: ${telefone}
-E-mail: ${email}
-Categoria: ${tipo}
-Valor: R$ ${valor.toFixed(2).replace(".", ",")}
-
-Data: 15/12/2026
-Horário: 19h às 22h30
-Local: Auditório da FAOA - Bauru/SP
-
-Pagamento via Pix para APCD BAURU.`;
-
-  const url = "https://wa.me/5514981252554?text=" +
-    encodeURIComponent(mensagem);
-
-  window.open(url, "_blank");
-
-});
-
-
-<script>
-
-const categoria = document.getElementById("categoria");
-const total = document.getElementById("total");
-const formulario = document.getElementById("formulario");
-
-function calcularValor() {
-
-  let valor = 0;
-
-  if (categoria.value === "ASB") valor = 25;
-  if (categoria.value === "Não sócio") valor = 30;
-
-  total.textContent = valor.toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL"
-  });
-
-  return valor;
-}
-
-categoria.addEventListener("change", calcularValor);
-
-
-// COPIAR CHAVE PIX
+// COPIAR PIX
 
 document.getElementById("copiar").addEventListener("click", async function() {
 
@@ -446,7 +432,7 @@ document.getElementById("copiar").addEventListener("click", async function() {
 });
 
 
-// ENVIO DA INSCRIÇÃO
+// ENVIAR INSCRIÇÃO
 
 formulario.addEventListener("submit", function(event) {
 
@@ -462,15 +448,15 @@ formulario.addEventListener("submit", function(event) {
   let documentos = "";
 
   if (tipo === "Sócio APCD") {
-    documentos = "Enviar comprovante de registro profissional no CRO.";
+    documentos = "Comprovante de registro profissional no CRO.";
   }
 
   if (tipo === "ASB") {
-    documentos = "Enviar comprovante de matrícula ou declaração de que está cursando ASB e comprovante de pagamento.";
+    documentos = "Comprovante de matrícula ou declaração de que está cursando ASB e comprovante de pagamento.";
   }
 
   if (tipo === "Não sócio") {
-    documentos = "Enviar comprovante de pagamento da inscrição.";
+    documentos = "Comprovante de pagamento da inscrição.";
   }
 
   const mensagem =
@@ -492,27 +478,39 @@ ${documentos}
 
 Aguardo confirmação da inscrição pela APCD Bauru.`;
 
-  const url = "https://wa.me/5514981252554?text=" +
+  const url =
+    "https://wa.me/5514981252554?text=" +
     encodeURIComponent(mensagem);
 
-  // Abre o WhatsApp
-  window.open(url, "_blank");
+  // Abrir WhatsApp diretamente durante o clique
+  const janelaWhatsApp = window.open("about:blank", "_blank");
 
-  // Limpa os campos para a próxima inscrição
+  if (janelaWhatsApp) {
+    janelaWhatsApp.location.href = url;
+  } else {
+    // Alternativa caso o navegador bloqueie a nova janela
+    window.location.href = url;
+  }
+
+  // Exibir mensagem de orientação
+  document.getElementById("documentos").textContent = documentos;
+
+  document.getElementById("confirmacao").style.display = "block";
+
+  // Limpar o formulário
   formulario.reset();
+
   calcularValor();
 
-  // Confirmação ao participante
-  alert(
-    "DADOS ENCAMINHADOS PARA O WHATSAPP!\n\n" +
-    "Para EFETIVAR sua inscrição, envie pelo WhatsApp da APCD:\n\n" +
-    "• Profissionais: comprovante de registro no CRO.\n\n" +
-    "• ASB: comprovante de matrícula ou declaração de que está cursando ASB.\n\n" +
-    "• ASB e não sócios: comprovante de pagamento.\n\n" +
-    "Sua inscrição será validada após a conferência dos documentos e do pagamento, quando aplicável.\n\n" +
-    "Obrigado pela inscrição!"
-  );
+  // Posicionar a página na confirmação
+  document.getElementById("confirmacao").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 
 });
 
 </script>
+
+</body>
+</html>
